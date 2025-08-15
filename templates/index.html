@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Salary Predictor</title>
+</head>
+<body>
+    <h2>Salary Prediction Form</h2>
+    <form method="POST" action="/predict">
+        <label>Age:</label><br>
+        <input type="number" name="Age" step="0.1" required><br><br>
+
+        <label>Years of Experience:</label><br>
+        <input type="number" name="experience" step="0.1" required><br><br>
+
+        <label>Education Level (Encoded e.g. Bachelor=0, Master=1, PhD=2):</label><br>
+        <input type="number" name="education" required><br><br>
+
+        <input type="submit" value="Predict Salary">
+    </form>
+
+    {% if prediction_text %}
+        <h3>{{ prediction_text }}</h3>
+    {% endif %}
+</body>
+</html>
